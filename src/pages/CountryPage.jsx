@@ -2,24 +2,31 @@ import React, { useEffect, useState } from "react";
 import CountryFlagCard from "../components/CountryFlagCard";
 
 const CountryPage = () => {
-  const [countries, setCountries] = React.useState([]);
-  const [search,setSearch] = useState("")
+  const [allCountries, setAllCountries] = useState([]);
+  const [countries, setCountries] = useState([]);
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
     fetch(" https://countries-search-data-prod-812920491762.asia-south1.run.app/countries")
       .then((resp) => {
         resp.json().then((data) => {
-          setCountries(data)
+          setAllCountries(data);
+          setCountries(data);
         });
       })
       .catch((err) => console.error("Error fetching data: ", err));
   }, []);
 
-  useEffect(()=>{
-    let data = countries.filter((ele) => ele.common.toLowerCase().startsWith(search))
-  setCountries(data);
-  
-  },[search])
+  useEffect(() => {
+    if (search.trim() === "") {
+      setCountries(allCountries);
+    } else {
+      const filtered = allCountries.filter((ele) =>
+        ele.common.toLowerCase().startsWith(search.toLowerCase())
+      );
+      setCountries(filtered);
+    }
+  }, [search, allCountries]);
   return (
     <div style={{}}>
       
