@@ -13,7 +13,7 @@ const CountryFlagCard = ({ name, flag }) => {
       }}
     >
       <img src={flag} alt={name} height={100} width={100} />
-      <h4>{name}</h4>
+      <h2>{name}</h2>
     </div>
   );
 };
