@@ -3,6 +3,7 @@ import React from "react";
 const CountryFlagCard = ({ name, flag }) => {
   return (
     <div
+    className=".countryCard"
       style={{
         border: "1px solid gray",
         textAlign: "center",
