@@ -22,7 +22,7 @@ const CountryPage = () => {
       setCountries(allCountries);
     } else {
       const filtered = allCountries.filter((ele) =>
-        ele.common.toLowerCase().startsWith(search.toLowerCase())
+        ele.common.toLowerCase().includes(search.toLowerCase())
       );
       setCountries(filtered);
     }
